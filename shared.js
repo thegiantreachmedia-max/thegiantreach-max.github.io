@@ -101,6 +101,17 @@ function initActiveNav() {
   });
 }
 
+// ── STICKY SECTION STACK ──
+// Assigns an increasing z-index to each .stack-section inside a
+// .stack-wrap, in DOM order, so later sections stack over earlier
+// ones as they pin under the nav while scrolling.
+function initStickyStack() {
+  document.querySelectorAll('.stack-wrap').forEach(wrap => {
+    const sections = Array.from(wrap.children).filter(el => el.classList.contains('stack-section'));
+    sections.forEach((el, i) => { el.style.zIndex = i + 1; });
+  });
+}
+
 // ── STAGGERED REVEAL CHILDREN ──
 function initStaggeredReveal() {
   document.querySelectorAll('[data-stagger]').forEach(parent => {
@@ -119,5 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initSmoothScroll();
   initStaggeredReveal();
+  initStickyStack();
 });
 
