@@ -364,6 +364,39 @@ nav {
   }
 }
 
+/* ── STICKY SECTION STACK ──
+   Wrap a run of <section> elements in .stack-wrap and give each one
+   .stack-section. Each section pins under the nav as you scroll, and
+   the next one slides up and covers it — a stacked-card scroll effect.
+   z-index is assigned per section by initStickyStack() in shared.js
+   based on DOM order, so this works with any number of sections. */
+.stack-wrap { position: relative; }
+.stack-section {
+  position: sticky;
+  top: 64px; /* nav height */
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  box-shadow: 0 -24px 48px rgba(0,0,0,0.28);
+}
+.stack-section > .container { width: 100%; }
+
+/* Disable pinning on small screens: variable content height + mobile
+   viewport chrome makes pinned full-height panels unreliable, so this
+   degrades to plain stacked (non-sticky) sections on mobile. */
+@media (max-width: 900px) {
+  .stack-section {
+    position: relative;
+    top: auto;
+    min-height: auto;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-section { position: relative; top: auto; box-shadow: none; }
+}
+
 /* ── FLOATERS ── */
 .floaters {
   position: fixed;
